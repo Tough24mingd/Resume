@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="How a four-person team designed, machined, and inspected standoff mounts for a PCB assembly. MIE 375 term project led by David Ming."/>
+<title>Manufacturing Processes Term Project — David Ming</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">David Ming</div>
+  <a class="nav-link" href="index.html#projects">&larr; Back to Projects</a>
+</header>
+
+<article class="report">
+  <header class="report-header">
+    <h1>Manufacturing Processes Term Project</h1>
+    <p class="report-meta">Manually machined standoff mount &middot; MIE 375, UMass Amherst &middot; Fall 2026</p>
+    <div class="tags">
+      <span class="tag">manual machining</span>
+      <span class="tag">GD&amp;T</span>
+      <span class="tag">inspection</span>
+      <span class="tag">team lead</span>
+    </div>
+  </header>
+
+  <div class="photo-pair">
+    <figure>
+      <img src="term-project-prototype.jpg" alt="Prototype aluminum standoff mount with a crooked stamped serial number"/>
+      <figcaption>Prototype, serial ENT1/00</figcaption>
+    </figure>
+    <figure>
+      <img src="term-project-production.jpg" alt="Production aluminum standoff mount with a straight stamped serial number"/>
+      <figcaption>First production part, serial ENT1/01</figcaption>
+    </figure>
+  </div>
+
+  <h2>Summary</h2>
+  <p>
+    In MIE 375, the class ran like a manufacturing company. Each business unit (BU) owned one
+    part or process, and every part had to fit into a single PCB mount assembly. I led BU2, a
+    four-person manual machining team responsible for the standoff mount.
+  </p>
+  <p>
+    We took the mount from initial design through a prototype, a first article inspection, an
+    engineering change order, and a production run. The prototype met 6 of its 9 inspection
+    requirements. After the changes, all four production parts met 9 of 9.
+  </p>
+
+  <h2>Purpose and Application</h2>
+  <p>
+    The assembly holds a circuit board above a base plate, and the standoff mounts support it.
+    Each mount had to:
+  </p>
+  <ul>
+    <li>Hold the bottom of the PCB 3.625 in above the base plate.</li>
+    <li>Locate the PCB with a press-fit dowel pin.</li>
+    <li>Stay clear of the no-touch zones on the board.</li>
+    <li>Lock onto the clearance mount below it without sliding.</li>
+  </ul>
+
+  <h2>Specifications</h2>
+  <p>
+    These are the requirements for the part as it left our team, before CNC finishing. The
+    values come from our corrected verification matrix.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Feature</th><th class="num">Nominal (in)</th><th class="num">Tolerance (in)</th><th class="num">Nominal (mm)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Height</td><td class="num">2.375</td><td class="num">&plusmn;0.002</td><td class="num">60.33</td></tr>
+        <tr><td>Width</td><td class="num">2.000</td><td class="num">&plusmn;0.024</td><td class="num">50.80</td></tr>
+        <tr><td>Depth</td><td class="num">1.875</td><td class="num">&plusmn;0.010</td><td class="num">47.63</td></tr>
+        <tr><td>Dowel hole diameter</td><td class="num">0.249</td><td class="num">+0.001 / &minus;0.000</td><td class="num">6.32</td></tr>
+        <tr><td>Dowel hole ream depth</td><td class="num">0.900</td><td class="num">+0.000 / &minus;0.150</td><td class="num">22.86</td></tr>
+        <tr><td>Dowel hole to datum C</td><td class="num">0.9375</td><td class="num">&plusmn;0.010</td><td class="num">23.81</td></tr>
+        <tr><td>Dowel hole to datum B</td><td class="num">1.000</td><td class="num">&plusmn;0.005</td><td class="num">25.40</td></tr>
+        <tr><td>Pilot hole diameter</td><td class="num">0.625</td><td class="num">&plusmn;0.015</td><td class="num">15.88</td></tr>
+        <tr><td>Pilot hole depth</td><td class="num">0.700</td><td class="num">&plusmn;0.050</td><td class="num">17.78</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Design Decisions</h2>
+  <figure>
+    <img src="term-project-design.jpg" alt="Early SolidWorks drawing of the standoff mount showing the pocket, top boss, and cross channel"/>
+    <figcaption>Early design of the finished mount, with the cross channel on the bottom and a square boss on top. The boss later became circular.</figcaption>
+  </figure>
+
+  <h3>Cross channel</h3>
+  <p>
+    The original mount had a single channel on the bottom, which left it free to slide in one
+    direction. We changed it to a cross channel so the mount locks in both.
+  </p>
+
+  <h3>Circular boss</h3>
+  <p>
+    A raised boss on top keeps the rest of the mount from touching the PCB. The no-touch zone is
+    0.875 in across, so we moved from a square boss to a 0.750 in circular one. It takes more
+    machining, but it meets the customer's requirement better.
+  </p>
+
+  <h3>Dowel hole depth</h3>
+  <p>
+    The pin has to stick out by the right amount. Instead of relying on the bottom of the hole to
+    set that height, we made the hole deeper than needed and planned to set the pin with a gauge
+    block during pressing. A small depth error then no longer affects the assembly.
+  </p>
+
+  <h2>Working Across Business Units</h2>
+  <p>
+    Most of our design changes came from other teams. As BU lead, I had to make sure a change to
+    our part didn't cause a problem somewhere else.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Team</th><th>What we worked out</th><th>Effect on the mount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>BU1</td><td>Notch shape for the clips, and 3D printer tolerance</td><td>Notches on the outside, with mounting face tolerances that allow for print resolution</td></tr>
+        <tr><td>BU3</td><td>Which team makes each feature, and matching tolerances</td><td>We squared the block and made the holes; BU3 cut the pockets, feet, and boss by CNC</td></tr>
+        <tr><td>BU4</td><td>Dowel pin length and resting height</td><td>Set the minimum dowel hole depth</td></tr>
+        <tr><td>BU6</td><td>A way for the robotic arm to grip the part</td><td>Small cutouts near the top in place of a separate gripping platform</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Materials and Tools</h2>
+  <ul>
+    <li>Aluminum stock, 2 &times; 2 &times; 2.5 in per part</li>
+    <li>Cold saw and manual milling machines</li>
+    <li>Vise with 1 1/8 in parallels and a vise stop</li>
+    <li>Edge finder, calipers, gauge pins, and deburring tools</li>
+    <li>Letter and number stamps for the serial numbers</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Cutting tool</th><th>Used for</th><th class="num">Speed (RPM)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3/4 in end mill</td><td>Squaring the block</td><td class="num">1400</td></tr>
+        <tr><td>Center drill</td><td>Marking every hole</td><td class="num">1400</td></tr>
+        <tr><td>0.234 in drill</td><td>Dowel hole</td><td class="num">600</td></tr>
+        <tr><td>0.249 in reamer</td><td>Dowel hole, final size</td><td class="num">600</td></tr>
+        <tr><td>0.500 in drill</td><td>Pilot holes, first pass</td><td class="num">800</td></tr>
+        <tr><td>0.625 in drill</td><td>Pilot holes, final size</td><td class="num">600</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Manufacturing Process</h2>
+
+  <h3>1. Cut the stock</h3>
+  <p>
+    We planned to use a band saw but switched to a cold saw, which was faster and safer for
+    cutting the blocks to rough size.
+  </p>
+
+  <h3>2. Square the block</h3>
+  <p>
+    We milled the depth faces first, then the height faces. Squaring the less critical sides first
+    gave the vise a better grip when we cut datum A, the bottom face that controls the height of
+    the PCB. Each face got a rough cut, a caliper check, and a finish cut.
+  </p>
+  <div class="photo-pair">
+    <figure>
+      <img src="term-project-cold-saw.jpg" alt="Cutting aluminum stock on a cold saw"/>
+      <figcaption>Cutting stock on the cold saw</figcaption>
+    </figure>
+    <figure>
+      <img src="term-project-facing.jpg" alt="End mill facing an aluminum block held in a vise"/>
+      <figcaption>Facing the block with a 3/4 in end mill</figcaption>
+    </figure>
+  </div>
+
+  <h3>3. Drill and ream the dowel hole</h3>
+  <p>
+    This was the most critical feature, because a misplaced pin would stop the whole assembly from
+    going together. We used an edge finder and vise stop to set the origin, center drilled, drilled
+    to 0.234 in, and reamed to 0.249 in for the press fit.
+  </p>
+
+  <div class="photo-pair">
+    <figure>
+      <img src="term-project-edge-finder.jpg" alt="Edge finder in the drill chuck next to the block in a vise"/>
+      <figcaption>Finding the part's edges to set the origin</figcaption>
+    </figure>
+    <figure>
+      <img src="term-project-dowel-drilling.jpg" alt="Drill cutting into the center of the block's top face"/>
+      <figcaption>Drilling the dowel hole, with the red vise stop against the part</figcaption>
+    </figure>
+  </div>
+
+  <h3>4. Drill the pilot holes</h3>
+  <p>
+    We drilled a 0.625 in hole on two opposite faces to give BU3 a starting point for the CNC
+    pockets. Each one needed a 0.500 in hole first to protect the tool and get a cleaner cut.
+  </p>
+  <div class="photo-pair">
+    <figure>
+      <img src="term-project-pilot-setup.jpg" alt="Block on its side in the vise with the hole location marked"/>
+      <figcaption>Part turned on its side, with the hole marked</figcaption>
+    </figure>
+    <figure>
+      <img src="term-project-pilot-drilling.jpg" alt="Drilling a pilot hole into the side of the block"/>
+      <figcaption>Drilling a pilot hole</figcaption>
+    </figure>
+  </div>
+
+  <h3>5. Deburr and stamp</h3>
+  <p>
+    We broke the sharp edges, then stamped a serial number between the pocket and the boss so later
+    machining wouldn't remove it.
+  </p>
+
+  <h2>First Article Inspection</h2>
+  <p>
+    We checked the prototype against nine requirements. Six passed and three did not:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Feature</th><th class="num">Measured (in)</th><th class="num">Upper limit (in)</th><th>Cause</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Width</td><td class="num">2.013</td><td class="num">2.010</td><td>Verification matrix didn't match the drawing</td></tr>
+        <tr><td>Dowel hole ream depth</td><td class="num">0.910</td><td class="num">0.900</td><td>Reamed too deep</td></tr>
+        <tr><td>Dowel hole to datum B</td><td class="num">1.004</td><td class="num">1.003</td><td>Verification matrix didn't match the drawing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Two of the three were paperwork problems. Our verification matrix listed tighter limits than
+    the drawing did, so a part that matched the drawing still failed inspection.
+  </p>
+
+  <h2>Engineering Change Order</h2>
+  <p>The change order had four items:</p>
+  <ol>
+    <li>Corrected the width tolerance in the matrix from &plusmn;0.010 to &plusmn;0.024 in to match the drawing.</li>
+    <li>Changed the work instructions to stop reaming short of 0.900 in.</li>
+    <li>Corrected the datum B tolerance in the matrix from &plusmn;0.003 to &plusmn;0.005 in.</li>
+    <li>Added a marked area for the serial number to the drawing.</li>
+  </ol>
+  <figure>
+    <img src="term-project-drawing-rev-b.jpg" alt="Revision B drawing of the standoff mount with changes circled"/>
+    <figcaption>Revision B drawing, with the changes clouded</figcaption>
+  </figure>
+  <p>
+    We also fixed the stamping. The prototype's letters were crooked because we positioned each
+    stamp by hand. For production, we clamped a straight edge across the part to line them up.
+  </p>
+  <div class="photo-pair">
+    <figure>
+      <img src="term-project-prototype-front.jpg" alt="Prototype with misaligned stamped letters"/>
+      <figcaption>Prototype, stamped by hand</figcaption>
+    </figure>
+    <figure>
+      <img src="term-project-stamping.jpg" alt="Part held in a vise with a straight edge clamped across it"/>
+      <figcaption>Production setup with a clamped straight edge</figcaption>
+    </figure>
+  </div>
+
+  <h2>Results</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Metric</th><th class="num">Prototype</th><th class="num">Production</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Parts made</td><td class="num">1</td><td class="num">4</td></tr>
+        <tr><td>Requirements met</td><td class="num">6 of 9</td><td class="num">9 of 9</td></tr>
+        <tr><td>Parts reworked</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>Crooked serial numbers</td><td class="num">1 of 1</td><td class="num">0 of 4</td></tr>
+        <tr><td>Vise grip marks</td><td class="num">0 of 1</td><td class="num">4 of 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Production took 26 minutes per part, at an estimated $90 each: $65 for machining and $25 for
+    material. The new stamping setup left cosmetic vise marks on every part. They don't affect how
+    the mount works, but they're the next thing I would fix.
+  </p>
+
+  <h3>Part Gallery</h3>
+  <div class="gallery">
+    <button class="gallery-btn" id="prevBtn" type="button" aria-label="Previous photo">&larr;</button>
+    <img class="gallery-img" id="galleryImg" src="term-project-production.jpg" alt="Finished production part"/>
+    <button class="gallery-btn" id="nextBtn" type="button" aria-label="Next photo">&rarr;</button>
+  </div>
+  <p class="gallery-caption" id="galleryCaption" aria-live="polite">Finished production part</p>
+  <div class="thumbnails">
+    <button class="thumb active" type="button" data-caption="Finished production part"><img src="term-project-production.jpg" alt="Finished production part"/></button>
+    <button class="thumb" type="button" data-caption="Top of a production part, with the dowel hole and vise grip marks"><img src="term-project-production-top.jpg" alt="Top of a production part"/></button>
+    <button class="thumb" type="button" data-caption="Reamed dowel hole on the prototype"><img src="term-project-dowel-hole.jpg" alt="Prototype dowel hole"/></button>
+    <button class="thumb" type="button" data-caption="Prototype before CNC finishing"><img src="term-project-prototype.jpg" alt="Prototype"/></button>
+    <button class="thumb" type="button" data-caption="Pilot hole and serial number on the prototype"><img src="term-project-prototype-front.jpg" alt="Front of the prototype"/></button>
+  </div>
+
+  <h2>Conclusion</h2>
+  <p>
+    The biggest lesson was how much depends on communication between teams. Our toughest inspection
+    problem wasn't a bad cut. It was two documents that disagreed.
+  </p>
+  <p>
+    If I did this again, I would check the matrix against the drawing before machining anything, and
+    loosen tolerances wherever the customer's spec allows it. To scale up, I would start with the
+    pilot holes. Drilling each one twice, on both sides of the part, would be the biggest bottleneck
+    at higher volume.
+  </p>
+
+  <h2 id="appendix">Appendix: Full Project Portfolio</h2>
+  <p>
+    The complete 80-slide presentation covers every stage of the project, from the initial design
+    to the final production run. Scroll through it below, or download your own copy.
+  </p>
+  <a class="download-btn" href="term-project-portfolio.pdf" download>Download PDF (3.2 MB)</a>
+
+  <div class="pdf-frame">
+    <iframe src="term-project-portfolio.pdf" title="MIE 375 term project portfolio PDF" loading="lazy">
+      <p>Your browser doesn't support embedded PDFs. <a href="term-project-portfolio.pdf">Download the portfolio PDF</a> instead.</p>
+    </iframe>
+  </div>
+</article>
+
+<script>
+  const mainImg = document.getElementById('galleryImg');
+  const caption = document.getElementById('galleryCaption');
+  const thumbs = Array.from(document.querySelectorAll('.thumb'));
+  let current = 0;
+
+  function show(index) {
+    current = (index + thumbs.length) % thumbs.length;
+    const thumb = thumbs[current];
+    mainImg.src = thumb.querySelector('img').src;
+    mainImg.alt = thumb.dataset.caption;
+    caption.textContent = thumb.dataset.caption;
+    thumbs.forEach((t, i) => t.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+  thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+</script>
+</body>
+</html>
